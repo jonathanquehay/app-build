@@ -765,7 +765,32 @@ const PromptBuilder = () => {
           <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-3">
             Generador de Prompts Web
           </h1>
-          <p className="text-slate-600 text-lg">Crea prompts profesionales para desarrollar sitios web completos con HTML, CSS y JavaScript</p>
+          <p className="text-slate-600 text-lg mb-4">Crea prompts profesionales para desarrollar sitios web completos con HTML, CSS y JavaScript</p>
+          
+          <div className="flex gap-3 justify-center">
+            <Button 
+              onClick={fillWithExample} 
+              variant="outline" 
+              size="lg"
+              className="gap-2 border-green-500 text-green-700 hover:bg-green-50"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Llenar con Ejemplo
+            </Button>
+            <Button 
+              onClick={clearAll} 
+              variant="outline" 
+              size="lg"
+              className="gap-2 border-red-500 text-red-700 hover:bg-red-50"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              Limpiar Todo
+            </Button>
+          </div>
         </div>
 
         <div className="grid gap-6 mb-6">
