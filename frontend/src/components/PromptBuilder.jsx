@@ -130,33 +130,196 @@ const PromptBuilder = () => {
   };
 
   const generateMarkdown = (data) => {
-    let md = `# ${data.projectName}\n\n`;
-    md += `## Paleta de Colores\n`;
-    md += `- Primary: ${data.colorPalette.primary}\n`;
-    md += `- Secondary: ${data.colorPalette.secondary}\n`;
-    md += `- Accent: ${data.colorPalette.accent}\n`;
-    md += `- Background: ${data.colorPalette.background}\n`;
-    md += `- Text: ${data.colorPalette.text}\n\n`;
+    let md = `# Prompt para Crear: ${data.projectName}\n\n`;
+    md += `> Actúa como un **arquitecto de producto web premium** (diseñador UX/UI + redactor + front-end dev) capaz de entregar **código HTML/CSS/JS puro** listo para producción. **Vas a generar y entregarás todo en un único bloque organizado según el archivo html a utilizar con sus correspondientes css y js.**\n\n`;
     
-    md += `## Idiomas\n${data.languages.join(', ')}\n\n`;
+    // FASE 1: Stack y CDNs
+    md += `## FASE 1) Stack y CDNs\n\n`;
+    md += `### Lista exacta de \`<link>\` / \`<script>\` a incluir:\n\n`;
+    md += `- **Tailwind CSS** via CDN:\n`;
+    md += `  \`\`\`html\n  <script src="https://cdn.tailwindcss.com"></script>\n  \`\`\`\n\n`;
+    md += `- **GSAP** (animaciones):\n`;
+    md += `  \`\`\`html\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>\n`;
+    md += `  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>\n  \`\`\`\n\n`;
+    md += `- **Swiper.js** (carrusel):\n`;
+    md += `  \`\`\`html\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">\n`;
+    md += `  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>\n  \`\`\`\n\n`;
+    md += `- **AOS** (Animate On Scroll):\n`;
+    md += `  \`\`\`html\n  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">\n`;
+    md += `  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>\n  \`\`\`\n\n`;
+    md += `- **GLightbox** (lightbox para galería):\n`;
+    md += `  \`\`\`html\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">\n`;
+    md += `  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>\n  \`\`\`\n\n`;
+    md += `- **Lenis** (smooth scroll):\n`;
+    md += `  \`\`\`html\n  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>\n  \`\`\`\n\n`;
+    md += `- **Font Awesome** (iconos):\n`;
+    md += `  \`\`\`html\n  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">\n  \`\`\`\n\n`;
+    md += `### Meta Tags HEAD:\n`;
+    md += `\`\`\`html\n<head>\n`;
+    md += `  <meta charset="UTF-8">\n`;
+    md += `  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n`;
+    md += `  <meta name="description" content="Descripción del sitio">\n`;
+    md += `  <meta property="og:title" content="${data.projectName}">\n`;
+    md += `  <meta property="og:description" content="Descripción del sitio">\n`;
+    md += `  <meta property="og:image" content="URL de imagen principal">\n`;
+    md += `  <title>${data.projectName}</title>\n`;
+    md += `</head>\n\`\`\`\n\n`;
     
-    md += `## Stack Tecnológico\n`;
-    Object.entries(data.stack).forEach(([key, value]) => {
-      md += `- ${key}: ${value}\n`;
-    });
-    md += `\n`;
-
+    // FASE 2: Estructura de archivos
+    md += `## FASE 2) Estructura de Archivos\n\n`;
+    md += `\`\`\`\n`;
+    md += `proyecto/\n`;
+    md += `├── index.html\n`;
+    if (data.pages.some(p => p.name === 'About Us')) md += `├── about.html\n`;
+    if (data.pages.some(p => p.name === 'Services')) md += `├── services.html\n`;
+    if (data.pages.some(p => p.name === 'Gallery')) md += `├── gallery.html\n`;
+    if (data.pages.some(p => p.name === 'Contact')) md += `├── contact.html\n`;
+    md += `├── assets/\n`;
+    md += `│   ├── css/\n`;
+    md += `│   │   └── custom.css\n`;
+    md += `│   ├── js/\n`;
+    md += `│   │   └── main.js\n`;
+    md += `│   └── img/\n`;
+    md += `│       └── (todas las imágenes)\n`;
+    md += `\`\`\`\n\n`;
+    
+    // FASE 3: Paleta de Colores
+    md += `## FASE 3) Paleta de Colores del Proyecto\n\n`;
+    md += `Utilizar esta paleta en todo el sitio:\n\n`;
+    md += `- **Primary:** ${data.colorPalette.primary}\n`;
+    md += `- **Secondary:** ${data.colorPalette.secondary}\n`;
+    md += `- **Accent:** ${data.colorPalette.accent}\n`;
+    md += `- **Background:** ${data.colorPalette.background}\n`;
+    md += `- **Text:** ${data.colorPalette.text}\n\n`;
+    md += `### Configuración CSS:\n`;
+    md += `\`\`\`css\n`;
+    md += `:root {\n`;
+    md += `  --color-primary: ${data.colorPalette.primary};\n`;
+    md += `  --color-secondary: ${data.colorPalette.secondary};\n`;
+    md += `  --color-accent: ${data.colorPalette.accent};\n`;
+    md += `  --color-background: ${data.colorPalette.background};\n`;
+    md += `  --color-text: ${data.colorPalette.text};\n`;
+    md += `}\n\`\`\`\n\n`;
+    
+    // FASE 4: Idiomas
+    md += `## FASE 4) Idiomas del Contenido\n\n`;
+    md += `Todo el contenido debe estar disponible en: **${data.languages.join(', ')}**\n\n`;
+    
+    // FASE 5: PÁGINAS Y CONTENIDO
+    md += `## FASE 5) PÁGINAS Y CONTENIDO DETALLADO\n\n`;
+    
     data.pages.forEach(page => {
-      md += `## Página: ${page.name}\n\n`;
-      page.sections.forEach((section, idx) => {
-        md += `### Sección ${idx + 1}: ${section.title}\n`;
-        md += `**Propósito:** ${section.purpose}\n\n`;
-        md += `**Contenido:** ${section.content}\n\n`;
-        md += `**Elementos:** ${section.elements}\n\n`;
-        md += `**Imágenes sugeridas:** ${section.images}\n\n`;
-        md += `**Interacciones:** ${section.interactions}\n\n`;
+      md += `### ${page.name.toUpperCase()}\n\n`;
+      
+      if (page.name === 'Home') {
+        md += `**Tipo:** Landing Page completa con 10 secciones\n\n`;
+      } else {
+        md += `**Tipo:** Página secundaria con 10 secciones específicas\n\n`;
+      }
+      
+      let sectionNum = 1;
+      Object.entries(page.data).forEach(([sectionId, fields]) => {
+        if (Object.keys(fields).length > 0) {
+          md += `#### Sección ${sectionNum}: ${sectionId.charAt(0).toUpperCase() + sectionId.slice(1)}\n\n`;
+          
+          Object.entries(fields).forEach(([field, value]) => {
+            if (value) {
+              const fieldName = field.replace(/([A-Z])/g, ' $1').replace(/([0-9])/g, ' $1').trim();
+              md += `**${fieldName}:** ${value}\n\n`;
+            }
+          });
+          
+          md += `\n`;
+          sectionNum++;
+        }
       });
+      
+      md += `\n---\n\n`;
     });
+    
+    // FASE 6: Snippets de código
+    md += `## FASE 6) Snippets de Código e Inicialización\n\n`;
+    md += `### Header con Navegación Responsive\n\n`;
+    md += `\`\`\`html\n`;
+    md += `<header class="fixed w-full top-0 z-50 bg-white shadow-md">\n`;
+    md += `  <nav class="container mx-auto px-4 py-4 flex justify-between items-center">\n`;
+    md += `    <div class="text-2xl font-bold" style="color: ${data.colorPalette.primary}">${data.projectName}</div>\n`;
+    md += `    <button id="menuToggle" class="md:hidden">\n`;
+    md += `      <i class="fas fa-bars text-2xl"></i>\n`;
+    md += `    </button>\n`;
+    md += `    <ul id="menu" class="hidden md:flex gap-6">\n`;
+    data.pages.forEach(page => {
+      const fileName = page.name === 'Home' ? 'index.html' : page.name.toLowerCase().replace(/\\s+/g, '') + '.html';
+      md += `      <li><a href="${fileName}" class="hover:opacity-70">${page.name}</a></li>\n`;
+    });
+    md += `    </ul>\n`;
+    md += `  </nav>\n`;
+    md += `</header>\n`;
+    md += `\`\`\`\n\n`;
+    
+    md += `### Inicialización JavaScript\n\n`;
+    md += `\`\`\`javascript\n`;
+    md += `// AOS Init\n`;
+    md += `AOS.init({\n`;
+    md += `  duration: 1000,\n`;
+    md += `  once: true\n`;
+    md += `});\n\n`;
+    md += `// Lenis Smooth Scroll\n`;
+    md += `const lenis = new Lenis();\n`;
+    md += `function raf(time) {\n`;
+    md += `  lenis.raf(time);\n`;
+    md += `  requestAnimationFrame(raf);\n`;
+    md += `}\n`;
+    md += `requestAnimationFrame(raf);\n\n`;
+    md += `// Swiper Init\n`;
+    md += `const swiper = new Swiper('.swiper', {\n`;
+    md += `  loop: true,\n`;
+    md += `  autoplay: { delay: 3000 },\n`;
+    md += `  pagination: { el: '.swiper-pagination' }\n`;
+    md += `});\n\n`;
+    md += `// GLightbox Init\n`;
+    md += `const lightbox = GLightbox();\n\n`;
+    md += `// GSAP ScrollTrigger\n`;
+    md += `gsap.registerPlugin(ScrollTrigger);\n`;
+    md += `gsap.from('.fade-in', {\n`;
+    md += `  opacity: 0,\n`;
+    md += `  y: 50,\n`;
+    md += `  scrollTrigger: {\n`;
+    md += `    trigger: '.fade-in',\n`;
+    md += `    start: 'top 80%'\n`;
+    md += `  }\n`;
+    md += `});\n`;
+    md += `\`\`\`\n\n`;
+    
+    md += `### Formulario de Contacto con Validación\n\n`;
+    md += `\`\`\`html\n`;
+    md += `<form id="contactForm" class="space-y-4">\n`;
+    md += `  <input type="text" name="name" placeholder="Nombre" required class="w-full p-3 border rounded">\n`;
+    md += `  <input type="email" name="email" placeholder="Email" required class="w-full p-3 border rounded">\n`;
+    md += `  <textarea name="message" placeholder="Mensaje" required class="w-full p-3 border rounded"></textarea>\n`;
+    md += `  <button type="submit" class="px-6 py-3 rounded" style="background: ${data.colorPalette.primary}; color: white">Enviar</button>\n`;
+    md += `</form>\n\n`;
+    md += `<script>\n`;
+    md += `document.getElementById('contactForm').addEventListener('submit', (e) => {\n`;
+    md += `  e.preventDefault();\n`;
+    md += `  // Aquí va la lógica de envío\n`;
+    md += `  alert('Formulario enviado con éxito');\n`;
+    md += `});\n`;
+    md += `</script>\n`;
+    md += `\`\`\`\n\n`;
+    
+    md += `---\n\n`;
+    md += `## INSTRUCCIONES FINALES\n\n`;
+    md += `1. Crear todas las páginas HTML con la estructura completa\n`;
+    md += `2. Implementar todas las secciones con el contenido proporcionado\n`;
+    md += `3. Usar las imágenes sugeridas (nombres de archivo proporcionados)\n`;
+    md += `4. Aplicar la paleta de colores en todos los elementos\n`;
+    md += `5. Implementar todas las animaciones e interacciones mencionadas\n`;
+    md += `6. Asegurar que el sitio sea 100% responsivo\n`;
+    md += `7. Incluir menú hamburguesa funcional en móvil\n`;
+    md += `8. Optimizar para SEO con meta tags apropiados\n`;
+    md += `9. Código limpio, semántico y comentado\n`;
+    md += `10. Listo para producción\n\n`;
 
     return md;
   };
