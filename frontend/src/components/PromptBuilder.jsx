@@ -803,6 +803,14 @@ const PromptBuilder = () => {
     });
     setUseCustomColors(false);
     setSelectedPalette(colorPalettes[0]);
+    setFloatingButtons({
+      whatsapp: { enabled: false, number: '', message: 'Hola, me gustaría obtener más información' },
+      facebook: { enabled: false, url: '' },
+      instagram: { enabled: false, url: '' },
+      tiktok: { enabled: false, url: '' },
+      twitter: { enabled: false, url: '' },
+      youtube: { enabled: false, url: '' }
+    });
 
     toast({
       title: 'Limpiado',
