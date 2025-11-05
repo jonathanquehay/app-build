@@ -36,6 +36,14 @@ const PromptBuilder = () => {
     contact: {}
   });
   const [showPreview, setShowPreview] = useState(false);
+  const [floatingButtons, setFloatingButtons] = useState({
+    whatsapp: { enabled: false, number: '', message: 'Hola, me gustaría obtener más información' },
+    facebook: { enabled: false, url: '' },
+    instagram: { enabled: false, url: '' },
+    tiktok: { enabled: false, url: '' },
+    twitter: { enabled: false, url: '' },
+    youtube: { enabled: false, url: '' }
+  });
 
   const pageTemplates = [
     { id: 'home', name: 'Home', icon: Home },
