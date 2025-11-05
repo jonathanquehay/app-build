@@ -266,6 +266,45 @@ const PromptBuilder = () => {
     md += `</header>\n`;
     md += `\`\`\`\n\n`;
     
+    md += `### Botones Flotantes (Redes Sociales)\n\n`;
+    const enabledButtons = Object.entries(data.floatingButtons).filter(([_, btn]) => btn.enabled);
+    if (enabledButtons.length > 0) {
+      md += `Incluir botones flotantes fijos en todas las páginas:\n\n`;
+      enabledButtons.forEach(([platform, config]) => {
+        if (platform === 'whatsapp') {
+          md += `- **WhatsApp**: ${config.number} - Mensaje: "${config.message}"\n`;
+        } else {
+          md += `- **${platform.charAt(0).toUpperCase() + platform.slice(1)}**: ${config.url}\n`;
+        }
+      });
+      
+      md += `\n\`\`\`html\n`;
+      md += `<div class="fixed bottom-6 right-6 flex flex-col gap-3 z-50">\n`;
+      enabledButtons.forEach(([platform, config]) => {
+        const icons = {
+          whatsapp: { icon: 'fa-whatsapp', color: '#25D366' },
+          facebook: { icon: 'fa-facebook-f', color: '#1877F2' },
+          instagram: { icon: 'fa-instagram', color: '#E4405F' },
+          tiktok: { icon: 'fa-tiktok', color: '#000000' },
+          twitter: { icon: 'fa-twitter', color: '#1DA1F2' },
+          youtube: { icon: 'fa-youtube', color: '#FF0000' }
+        };
+        const { icon, color } = icons[platform];
+        let href = '';
+        if (platform === 'whatsapp') {
+          href = `https://wa.me/${config.number}?text=${encodeURIComponent(config.message)}`;
+        } else {
+          href = config.url;
+        }
+        md += `  <a href="${href}" target="_blank" class="w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform" style="background: ${color}">\n`;
+        md += `    <i class="fab ${icon} text-white text-2xl"></i>\n`;
+        md += `  </a>\n`;
+      });
+      md += `</div>\n\`\`\`\n\n`;
+    } else {
+      md += `No se configuraron botones flotantes.\n\n`;
+    }
+    
     md += `### Inicialización JavaScript\n\n`;
     md += `\`\`\`javascript\n`;
     md += `// AOS Init\n`;
