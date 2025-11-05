@@ -71,11 +71,12 @@ const PromptBuilder = () => {
     
     return {
       projectName,
+      websiteType,
       colorPalette: colors,
       languages: languages.split(',').map(l => l.trim()),
       pages: selectedPages.map(pageId => ({
         name: pageTemplates.find(p => p.id === pageId)?.name,
-        sections: pages[pageId].sections.filter(s => s.title)
+        data: pageData[pageId]
       })),
       stack: {
         css: 'Tailwind CSS (CDN)',
