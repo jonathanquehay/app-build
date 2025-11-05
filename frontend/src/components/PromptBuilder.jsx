@@ -335,48 +335,63 @@ const PromptBuilder = () => {
   };
 
   const getPageIcon = (pageId) => {
-    const icons = { home: Home, about: Users, services: Briefcase, gallery: Images, contact: Mail };
-    const Icon = icons[pageId];
-    return <Icon className="w-4 h-4" />;
+    const page = pageTemplates.find(p => p.id === pageId);
+    const Icon = page?.icon;
+    return Icon ? <Icon className="w-4 h-4" /> : null;
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Generador de Prompts Web</h1>
-          <p className="text-slate-600">Crea prompts completos para desarrollar sitios web dinámicos y responsivos</p>
+        <div className="mb-8 text-center">
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-3">
+            Generador de Prompts Web
+          </h1>
+          <p className="text-slate-600 text-lg">Crea prompts profesionales para desarrollar sitios web completos con HTML, CSS y JavaScript</p>
         </div>
 
         <div className="grid gap-6 mb-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Configuración del Proyecto</CardTitle>
+          <Card className="border-2 border-blue-100 shadow-lg">
+            <CardHeader className="bg-gradient-to-r from-blue-50 to-cyan-50">
+              <CardTitle className="text-2xl">⚙️ Configuración del Proyecto</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pt-6">
               <div>
-                <Label htmlFor="projectName">Nombre del Proyecto</Label>
+                <Label htmlFor="projectName" className="text-base font-semibold">Nombre del Proyecto *</Label>
                 <Input
                   id="projectName"
                   placeholder="Ej: Sitio Corporativo Tech Solutions"
                   value={projectName}
                   onChange={(e) => setProjectName(e.target.value)}
+                  className="mt-2"
                 />
               </div>
 
               <div>
-                <Label htmlFor="languages">Idiomas (separados por comas)</Label>
+                <Label htmlFor="websiteType" className="text-base font-semibold">Tipo de Sitio Web</Label>
+                <Input
+                  id="websiteType"
+                  placeholder="Ej: Corporativo, E-commerce, Portfolio, Blog"
+                  value={websiteType}
+                  onChange={(e) => setWebsiteType(e.target.value)}
+                  className="mt-2"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="languages" className="text-base font-semibold">Idiomas (separados por comas)</Label>
                 <Input
                   id="languages"
                   placeholder="Español, Inglés"
                   value={languages}
                   onChange={(e) => setLanguages(e.target.value)}
+                  className="mt-2"
                 />
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <Label>Paleta de Colores</Label>
+                <div className="flex items-center justify-between mb-3">
+                  <Label className="text-base font-semibold">🎨 Paleta de Colores</Label>
                   <Button
                     variant="outline"
                     size="sm"
@@ -395,7 +410,7 @@ const PromptBuilder = () => {
                           type="color"
                           value={customColors[key]}
                           onChange={(e) => setCustomColors(prev => ({ ...prev, [key]: e.target.value }))}
-                          className="h-10"
+                          className="h-10 cursor-pointer"
                         />
                       </div>
                     ))}
@@ -406,16 +421,16 @@ const PromptBuilder = () => {
                       <button
                         key={idx}
                         onClick={() => setSelectedPalette(palette)}
-                        className={`p-3 rounded-lg border-2 transition-all ${
+                        className={`p-3 rounded-lg border-2 transition-all hover:scale-105 ${
                           selectedPalette.name === palette.name
-                            ? 'border-slate-900 shadow-lg'
+                            ? 'border-blue-600 shadow-lg ring-2 ring-blue-200'
                             : 'border-slate-200 hover:border-slate-400'
                         }`}
                       >
                         <div className="flex gap-1 mb-2">
-                          <div className="w-6 h-6 rounded" style={{ backgroundColor: palette.colors.primary }} />
-                          <div className="w-6 h-6 rounded" style={{ backgroundColor: palette.colors.secondary }} />
-                          <div className="w-6 h-6 rounded" style={{ backgroundColor: palette.colors.accent }} />
+                          <div className="w-6 h-6 rounded shadow-sm" style={{ backgroundColor: palette.colors.primary }} />
+                          <div className="w-6 h-6 rounded shadow-sm" style={{ backgroundColor: palette.colors.secondary }} />
+                          <div className="w-6 h-6 rounded shadow-sm" style={{ backgroundColor: palette.colors.accent }} />
                         </div>
                         <p className="text-xs font-medium text-slate-900">{palette.name}</p>
                       </button>
@@ -426,147 +441,82 @@ const PromptBuilder = () => {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Páginas del Sitio</CardTitle>
+          <Card className="border-2 border-cyan-100 shadow-lg">
+            <CardHeader className="bg-gradient-to-r from-cyan-50 to-blue-50">
+              <CardTitle className="text-2xl">📄 Páginas del Sitio Web</CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {pageTemplates.map(page => (
-                  <Button
-                    key={page.id}
-                    variant={selectedPages.includes(page.id) ? 'default' : 'outline'}
-                    onClick={() => togglePage(page.id)}
-                    className="flex items-center gap-2"
-                  >
-                    {getPageIcon(page.id)}
-                    {page.name}
-                  </Button>
-                ))}
+            <CardContent className="pt-6">
+              <p className="text-sm text-slate-600 mb-4">Selecciona las páginas que tendrá tu sitio web. Cada página tiene 10 secciones específicas.</p>
+              <div className="flex flex-wrap gap-3">
+                {pageTemplates.map(page => {
+                  const Icon = page.icon;
+                  return (
+                    <Button
+                      key={page.id}
+                      variant={selectedPages.includes(page.id) ? 'default' : 'outline'}
+                      onClick={() => togglePage(page.id)}
+                      className="flex items-center gap-2 transition-all hover:scale-105"
+                      size="lg"
+                    >
+                      <Icon className="w-5 h-5" />
+                      {page.name}
+                    </Button>
+                  );
+                })}
               </div>
             </CardContent>
           </Card>
         </div>
 
-        <Tabs defaultValue="home" className="mb-6">
-          <TabsList className="grid w-full" style={{ gridTemplateColumns: `repeat(${selectedPages.length}, 1fr)` }}>
-            {selectedPages.map(pageId => {
-              const page = pageTemplates.find(p => p.id === pageId);
-              return (
-                <TabsTrigger key={pageId} value={pageId} className="flex items-center gap-2">
-                  {getPageIcon(pageId)}
-                  {page?.name}
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
+        <Card className="border-2 border-slate-200 shadow-xl mb-6">
+          <CardHeader className="bg-slate-50">
+            <CardTitle className="text-2xl">✍️ Contenido de las Páginas</CardTitle>
+            <p className="text-sm text-slate-600 mt-2">Completa la información para cada sección de tus páginas</p>
+          </CardHeader>
+          <CardContent className="pt-6">
+            <Tabs defaultValue="home">
+              <TabsList className="grid w-full mb-6" style={{ gridTemplateColumns: `repeat(${selectedPages.length}, 1fr)` }}>
+                {selectedPages.map(pageId => {
+                  const page = pageTemplates.find(p => p.id === pageId);
+                  const Icon = page?.icon;
+                  return (
+                    <TabsTrigger key={pageId} value={pageId} className="flex items-center gap-2 py-3">
+                      {Icon && <Icon className="w-4 h-4" />}
+                      {page?.name}
+                    </TabsTrigger>
+                  );
+                })}
+              </TabsList>
 
-          {selectedPages.map(pageId => (
-            <TabsContent key={pageId} value={pageId}>
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
-                  <CardTitle>Secciones de {pageTemplates.find(p => p.id === pageId)?.name}</CardTitle>
-                  <Button onClick={() => addSection(pageId)} size="sm">
-                    <Plus className="w-4 h-4 mr-2" />
-                    Agregar Sección
-                  </Button>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {pages[pageId].sections.map((section, idx) => (
-                    <div key={section.id} className="p-4 border border-slate-200 rounded-lg bg-white space-y-3">
-                      <div className="flex items-center justify-between mb-3">
-                        <h3 className="font-semibold text-slate-900">Sección {idx + 1}</h3>
-                        {pages[pageId].sections.length > 1 && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => removeSection(pageId, section.id)}
-                          >
-                            <Trash2 className="w-4 h-4 text-red-500" />
-                          </Button>
-                        )}
-                      </div>
+              {selectedPages.map(pageId => (
+                <TabsContent key={pageId} value={pageId} className="space-y-4">
+                  {pageId === 'home' && <HomePage data={pageData} onChange={updatePageData} />}
+                  {pageId === 'about' && <AboutPage data={pageData} onChange={updatePageData} />}
+                  {pageId === 'services' && <ServicesPage data={pageData} onChange={updatePageData} />}
+                  {pageId === 'gallery' && <GalleryPage data={pageData} onChange={updatePageData} />}
+                  {pageId === 'contact' && <ContactPage data={pageData} onChange={updatePageData} />}
+                </TabsContent>
+              ))}
+            </Tabs>
+          </CardContent>
+        </Card>
 
-                      <div className="grid md:grid-cols-2 gap-3">
-                        <div>
-                          <Label>Título de la Sección</Label>
-                          <Input
-                            placeholder="Ej: Hero Principal"
-                            value={section.title}
-                            onChange={(e) => updateSection(pageId, section.id, 'title', e.target.value)}
-                          />
-                        </div>
-                        <div>
-                          <Label>Propósito</Label>
-                          <Input
-                            placeholder="Ej: Captar atención del visitante"
-                            value={section.purpose}
-                            onChange={(e) => updateSection(pageId, section.id, 'purpose', e.target.value)}
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <Label>Contenido de Texto</Label>
-                        <Textarea
-                          placeholder="Describe el contenido que irá en esta sección..."
-                          value={section.content}
-                          onChange={(e) => updateSection(pageId, section.id, 'content', e.target.value)}
-                          rows={3}
-                        />
-                      </div>
-
-                      <div>
-                        <Label>Elementos a Incluir</Label>
-                        <Input
-                          placeholder="Ej: Botón CTA, formulario, iconos, etc."
-                          value={section.elements}
-                          onChange={(e) => updateSection(pageId, section.id, 'elements', e.target.value)}
-                        />
-                      </div>
-
-                      <div>
-                        <Label>Imágenes Sugeridas (nombres de archivo)</Label>
-                        <Input
-                          placeholder="Ej: hero-bg.jpg, logo.png, feature1.jpg"
-                          value={section.images}
-                          onChange={(e) => updateSection(pageId, section.id, 'images', e.target.value)}
-                        />
-                        <p className="text-xs text-slate-500 mt-1">Separa múltiples imágenes con comas</p>
-                      </div>
-
-                      <div>
-                        <Label>Microinteracciones</Label>
-                        <Input
-                          placeholder="Ej: Fade in on scroll, hover effects"
-                          value={section.interactions}
-                          onChange={(e) => updateSection(pageId, section.id, 'interactions', e.target.value)}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            </TabsContent>
-          ))}
-        </Tabs>
-
-        <div className="flex flex-wrap gap-3 justify-center">
-          <Button onClick={() => setShowPreview(true)} variant="outline" size="lg">
-            <Eye className="w-4 h-4 mr-2" />
+        <div className="flex flex-wrap gap-3 justify-center bg-white p-6 rounded-lg shadow-lg border-2 border-slate-200">
+          <Button onClick={() => setShowPreview(true)} variant="outline" size="lg" className="gap-2">
+            <Eye className="w-5 h-5" />
             Vista Previa
           </Button>
-          <Button onClick={() => downloadPrompt('md')} size="lg">
-            <Download className="w-4 h-4 mr-2" />
+          <Button onClick={() => downloadPrompt('md')} size="lg" className="gap-2 bg-blue-600 hover:bg-blue-700">
+            <Download className="w-5 h-5" />
             Descargar MD
           </Button>
-          <Button onClick={() => downloadPrompt('json')} size="lg">
-            <Download className="w-4 h-4 mr-2" />
+          <Button onClick={() => downloadPrompt('json')} size="lg" className="gap-2 bg-cyan-600 hover:bg-cyan-700">
+            <Download className="w-5 h-5" />
             Descargar JSON
           </Button>
-          <Button onClick={copyToClipboard} variant="outline" size="lg">
-            <Copy className="w-4 h-4 mr-2" />
-            Copiar
+          <Button onClick={copyToClipboard} variant="outline" size="lg" className="gap-2">
+            <Copy className="w-5 h-5" />
+            Copiar al Portapapeles
           </Button>
         </div>
       </div>
