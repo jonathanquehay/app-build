@@ -388,6 +388,16 @@ const PromptBuilder = () => {
     setLanguages('Español, Inglés');
     setSelectedPages(['home', 'about', 'services', 'gallery', 'contact']);
     
+    // Configurar botones flotantes de ejemplo
+    setFloatingButtons({
+      whatsapp: { enabled: true, number: '34912345678', message: 'Hola, me gustaría obtener más información' },
+      facebook: { enabled: true, url: 'https://facebook.com/empresapremium' },
+      instagram: { enabled: true, url: 'https://instagram.com/empresapremium' },
+      tiktok: { enabled: false, url: '' },
+      twitter: { enabled: false, url: '' },
+      youtube: { enabled: true, url: 'https://youtube.com/@empresapremium' }
+    });
+    
     // Datos de ejemplo para Home
     const homeData = {
       hero: {
