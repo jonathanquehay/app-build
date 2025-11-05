@@ -82,6 +82,7 @@ const PromptBuilder = () => {
       websiteType,
       colorPalette: colors,
       languages: languages.split(',').map(l => l.trim()),
+      floatingButtons: floatingButtons,
       pages: selectedPages.map(pageId => ({
         name: pageTemplates.find(p => p.id === pageId)?.name,
         data: pageData[pageId]
