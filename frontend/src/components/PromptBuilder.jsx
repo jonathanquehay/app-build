@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Eye, Download, Copy, Home, Users, Briefcase, Images, Mail } from 'lucide-react';
+import { Eye, Download, Copy, Home, Users, Briefcase, Images, Mail } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { Textarea } from './ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { Label } from './ui/label';
 import { toast } from '../hooks/use-toast';
-import { colorPalettes, pageTemplates, sectionTemplates } from '../mock/mockData';
+import { colorPalettes } from '../mock/mockData';
 import PromptPreview from './PromptPreview';
+import HomePage from './HomePage';
+import AboutPage from './AboutPage';
+import ServicesPage from './ServicesPage';
+import GalleryPage from './GalleryPage';
+import ContactPage from './ContactPage';
 
 const PromptBuilder = () => {
   const [projectName, setProjectName] = useState('');
+  const [websiteType, setWebsiteType] = useState('');
   const [selectedPalette, setSelectedPalette] = useState(colorPalettes[0]);
   const [customColors, setCustomColors] = useState({
     primary: '#2563eb',
@@ -23,55 +28,32 @@ const PromptBuilder = () => {
   const [useCustomColors, setUseCustomColors] = useState(false);
   const [languages, setLanguages] = useState('Español, Inglés');
   const [selectedPages, setSelectedPages] = useState(['home']);
-  const [pages, setPages] = useState({
-    home: { sections: [createEmptySection()] },
-    about: { sections: [createEmptySection()] },
-    services: { sections: [createEmptySection()] },
-    gallery: { sections: [createEmptySection()] },
-    contact: { sections: [createEmptySection()] }
+  const [pageData, setPageData] = useState({
+    home: {},
+    about: {},
+    services: {},
+    gallery: {},
+    contact: {}
   });
   const [showPreview, setShowPreview] = useState(false);
 
-  function createEmptySection() {
-    return {
-      id: Date.now() + Math.random(),
-      title: '',
-      purpose: '',
-      content: '',
-      elements: '',
-      images: '',
-      interactions: ''
-    };
-  }
+  const pageTemplates = [
+    { id: 'home', name: 'Home', icon: Home },
+    { id: 'about', name: 'About Us', icon: Users },
+    { id: 'services', name: 'Services', icon: Briefcase },
+    { id: 'gallery', name: 'Gallery', icon: Images },
+    { id: 'contact', name: 'Contact', icon: Mail }
+  ];
 
-  const addSection = (pageId) => {
-    setPages(prev => ({
+  const updatePageData = (pageId, sectionId, field, value) => {
+    setPageData(prev => ({
       ...prev,
       [pageId]: {
         ...prev[pageId],
-        sections: [...prev[pageId].sections, createEmptySection()]
-      }
-    }));
-  };
-
-  const removeSection = (pageId, sectionId) => {
-    setPages(prev => ({
-      ...prev,
-      [pageId]: {
-        ...prev[pageId],
-        sections: prev[pageId].sections.filter(s => s.id !== sectionId)
-      }
-    }));
-  };
-
-  const updateSection = (pageId, sectionId, field, value) => {
-    setPages(prev => ({
-      ...prev,
-      [pageId]: {
-        ...prev[pageId],
-        sections: prev[pageId].sections.map(s => 
-          s.id === sectionId ? { ...s, [field]: value } : s
-        )
+        [sectionId]: {
+          ...prev[pageId]?.[sectionId],
+          [field]: value
+        }
       }
     }));
   };
